@@ -1,0 +1,20 @@
+# OpsLens + Floci (local AWS emulator) for testing without an AWS account.
+# Usage: docker compose -f docker-compose.yml -f docker-compose.floci.yml up --build
+# Floci: https://github.com/floci-io/floci — drop-in LocalStack replacement, port 4566.
+services:
+  floci:
+    image: floci/floci:latest
+    ports:
+      - "4566:4566"
+    volumes:
+      # Needed for Docker-backed services (RDS/EKS/Lambda); drop if unused.
+      - /var/run/docker.sock:/var/run/docker.sock
+
+  backend:
+    environment:
+      AWS_ENDPOINT_URL: http://floci:4566
+      AWS_REGION: ap-south-1
+      AWS_ACCESS_KEY_ID: test
+      AWS_SECRET_ACCESS_KEY: test
+    depends_on:
+      - floci
