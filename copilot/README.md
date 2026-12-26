@@ -1,4 +1,4 @@
-# OpsLens Copilot v0.1
+# DoctorOps Copilot v0.1
 
 Python/FastAPI diagnostic copilot. Metadata only — never row data,
 message bodies, passwords, or connection-string credentials.
@@ -8,7 +8,7 @@ message bodies, passwords, or connection-string credentials.
 ```bash
 pip install -r requirements.txt
 uvicorn app.main:app --host 0.0.0.0 --port 8000
-# or: docker build -t opslens-copilot . && docker run -p 8000:8000 opslens-copilot
+# or: docker build -t doctorops-copilot . && docker run -p 8000:8000 doctorops-copilot
 ```
 
 ## API
@@ -58,8 +58,8 @@ restart; empty string clears `base_url`/`api_key`):
 | `AI_MODEL` | `llama3.1` | e.g. `gpt-4o-mini`, `claude-sonnet-4-5`, a Groq/Together/vLLM model |
 | `AI_BASE_URL` | `http://localhost:11434` (Ollama) | OpenAI-compatible endpoint for Groq/Together/vLLM/… |
 | `AI_API_KEY` | — | Required for `openai`/`anthropic`; optional for local `openai-compatible` |
-| `OPSLENS_BACKEND_URL` | — | Tools first try `GET {url}/api/v1/copilot/tools/{tool_name}?connection_id=...`; any error falls back to demo data |
-| `OPSLENS_BACKEND_TIMEOUT_SECONDS` | `2` | Backend fetch timeout |
+| `DOCTOROPS_BACKEND_URL` | — | Tools first try `GET {url}/api/v1/copilot/tools/{tool_name}?connection_id=...`; any error falls back to demo data |
+| `DOCTOROPS_BACKEND_TIMEOUT_SECONDS` | `2` | Backend fetch timeout |
 
 Legacy: `OPENAI_API_KEY` (+ `OPENAI_MODEL`) alone still selects the
 OpenAI provider, as in the first v0.1 cut.

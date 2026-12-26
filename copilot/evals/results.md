@@ -1,4 +1,4 @@
-# OpsLens Copilot — Eval Results
+# DoctorOps Copilot — Eval Results
 
 - Run: 2026-12-25T18:46:31+00:00
 - Provider: rule-based (deterministic; forced by the harness)

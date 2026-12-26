@@ -1,4 +1,4 @@
-# OpsLens + Floci (local AWS emulator) for testing without an AWS account.
+# DoctorOps + Floci (local AWS emulator) for testing without an AWS account.
 # Usage: docker compose -f docker-compose.yml -f docker-compose.floci.yml up --build
 # Floci: https://github.com/floci-io/floci — drop-in LocalStack replacement, port 4566.
 services:

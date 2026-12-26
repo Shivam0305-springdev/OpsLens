@@ -176,7 +176,7 @@ export default function App() {
       <header className="topbar">
         <div className="brand">
           <span className="logo" aria-hidden="true">◎</span>
-          <span className="brand-name">OpsLens</span>
+          <span className="brand-name">DoctorOps</span>
           <span className="brand-tag">ops workbench</span>
           <span className="badge badge-version">v0.1</span>
         </div>
@@ -632,7 +632,7 @@ function ConnectionWizard({ onClose, onSaved }: {
                   )}
                   <label className="field">
                     <span>Username</span>
-                    <input className="input" value={form.username} placeholder="opslens_ro" autoComplete="username"
+                    <input className="input" value={form.username} placeholder="doctorops_ro" autoComplete="username"
                       onChange={(e) => set('username', e.target.value)} />
                   </label>
                   <label className="field">
@@ -649,7 +649,7 @@ function ConnectionWizard({ onClose, onSaved }: {
               <span className="toggle" aria-hidden="true" />
               <span>
                 <strong>Read-only</strong>
-                <span className="muted small block">Recommended. Blocks writes and destructive commands from OpsLens.</span>
+                <span className="muted small block">Recommended. Blocks writes and destructive commands from DoctorOps.</span>
               </span>
             </label>
 
@@ -658,7 +658,7 @@ function ConnectionWizard({ onClose, onSaved }: {
                 ⚠ This is a <strong>PRODUCTION</strong> connection.
                 {form.readOnly
                   ? ' Read-only is on — good. Queries still run against live data, so keep them cheap.'
-                  : ' Read-only is OFF: writes from OpsLens will hit production. Turn read-only on unless you are certain.'}
+                  : ' Read-only is OFF: writes from DoctorOps will hit production. Turn read-only on unless you are certain.'}
               </div>
             )}
 
@@ -827,7 +827,7 @@ function AiSettingsModal({ initial, onClose, onSaved }: {
             'Metadata-only',
             'The copilot sees schemas, counts, queue depths and statuses — never row data.',
             true, undefined,
-            'Locked on: OpsLens is designed so raw data never reaches an LLM.',
+            'Locked on: DoctorOps is designed so raw data never reaches an LLM.',
           )}
           {guardrailRow(
             'PII redaction',

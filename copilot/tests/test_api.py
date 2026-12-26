@@ -10,7 +10,7 @@ def test_health():
     assert response.status_code == 200
     body = response.json()
     assert body["status"] == "ok"
-    assert body["service"] == "opslens-copilot"
+    assert body["service"] == "doctorops-copilot"
     assert body["mode"] == "demo"  # rule-based provider in tests
     assert body["ai_provider"] == "rule-based"
 

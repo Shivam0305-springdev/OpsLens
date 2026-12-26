@@ -1,6 +1,6 @@
 // Shared types + seeded demo data.
 // The UI renders from this data whenever the backend / copilot is unreachable,
-// so OpsLens works standalone (e.g. `npm run dev` with no services up).
+// so DoctorOps works standalone (e.g. `npm run dev` with no services up).
 
 export type Env = 'DEV' | 'STAGING' | 'PROD';
 export type ConnectionType = 'postgres' | 'rabbitmq' | 'jenkins' | 'aws' | 'mongodb';

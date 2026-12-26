@@ -83,7 +83,7 @@ def build_chat_model(config: AIConfig) -> Optional[Any]:
 
 
 _SYSTEM_PROMPT = (
-    "You are OpsLens copilot, an SRE assistant. Diagnose using ONLY the "
+    "You are DoctorOps copilot, an SRE assistant. Diagnose using ONLY the "
     "metadata in the context. It contains no row data and no credentials; "
     "never invent either, and never output connection strings, passwords, "
     "tokens, emails, or phone numbers. Be specific with the numbers "

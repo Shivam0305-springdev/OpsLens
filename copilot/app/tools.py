@@ -4,8 +4,8 @@ Each tool returns *metadata only* — plans, depths, statuses, aggregates.
 Never row data, message bodies, or credentials.
 
 Data source:
-  1. If ``OPSLENS_BACKEND_URL`` is set, try
-     ``GET {OPSLENS_BACKEND_URL}/api/v1/copilot/tools/{tool_name}``
+  1. If ``DOCTOROPS_BACKEND_URL`` is set, try
+     ``GET {DOCTOROPS_BACKEND_URL}/api/v1/copilot/tools/{tool_name}``
      (``?connection_id=...`` when supplied) with a short timeout.
      A JSON object response is redacted and merged over the demo payload.
   2. On any error / timeout / non-200 / unset env var, fall back to the
@@ -81,7 +81,7 @@ _DEMO: dict[str, dict[str, Any]] = {
     },
     "rds_metrics": {
         "source": "demo",
-        "instance": "opslens-prod-orders",
+        "instance": "doctorops-prod-orders",
         "engine": "PostgreSQL 15",
         "cpu_percent": 78,
         "connections": 142,
@@ -119,11 +119,11 @@ _DEMO: dict[str, dict[str, Any]] = {
 # --------------------------------------------------------------------------
 
 def _fetch_backend(tool_name: str, connection_id: Optional[str]) -> Optional[dict[str, Any]]:
-    base = os.getenv("OPSLENS_BACKEND_URL", "").strip().rstrip("/")
+    base = (os.getenv("DOCTOROPS_BACKEND_URL") or os.getenv("OPSLENS_BACKEND_URL", "")).strip().rstrip("/")  # OPSLENS_ = legacy alias
     if not base or urlparse(base).scheme not in {"http", "https"}:
         return None
     try:
-        timeout = float(os.getenv("OPSLENS_BACKEND_TIMEOUT_SECONDS", "2"))
+        timeout = float(os.getenv("DOCTOROPS_BACKEND_TIMEOUT_SECONDS") or os.getenv("OPSLENS_BACKEND_TIMEOUT_SECONDS", "2"))
     except ValueError:
         timeout = 2.0
     params = {"connection_id": connection_id} if connection_id else {}
@@ -190,7 +190,7 @@ def eks_pod_status(
 
 
 @tool
-def rds_metrics(instance_id: str = "opslens-prod-orders", connection_id: Optional[str] = None) -> dict:
+def rds_metrics(instance_id: str = "doctorops-prod-orders", connection_id: Optional[str] = None) -> dict:
     """RDS aggregate metrics: CPU, connections, memory, latency and
     slow-query counts. Aggregates only."""
     return _payload("rds_metrics", connection_id, instance=instance_id)

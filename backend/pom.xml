@@ -11,11 +11,11 @@
         <relativePath/>
     </parent>
 
-    <groupId>com.opslens</groupId>
-    <artifactId>opslens-backend</artifactId>
+    <groupId>com.doctorops</groupId>
+    <artifactId>doctorops-backend</artifactId>
     <version>0.1.0</version>
-    <name>OpsLens Backend</name>
-    <description>OpsLens v0.1 backend</description>
+    <name>DoctorOps Backend</name>
+    <description>DoctorOps v0.1 backend</description>
 
     <properties>
         <java.version>21</java.version>

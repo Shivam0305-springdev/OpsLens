@@ -1,6 +1,6 @@
 """Redaction helpers.
 
-OpsLens copilot is metadata-only: it must never surface row data,
+DoctorOps copilot is metadata-only: it must never surface row data,
 passwords, tokens, or connection-string credentials, whether they come
 from the caller, a backend payload, a tool, or an LLM response.
 Everything that leaves the service passes through here.

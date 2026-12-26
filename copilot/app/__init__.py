@@ -1,1 +1,1 @@
-"""OpsLens copilot v0.1."""
+"""DoctorOps copilot v0.1."""

@@ -1,4 +1,4 @@
-// API client for the OpsLens backend (/api/*) and AI copilot (/copilot/v1/ask).
+// API client for the DoctorOps backend (/api/*) and AI copilot (/copilot/v1/ask).
 // Every call falls back to seeded demo data (src/demo.ts) when the service is
 // unreachable, so the workbench UI is fully usable standalone. `demo: true`
 // in the result tells the UI to show the DEMO badge.
@@ -139,7 +139,7 @@ export async function askCopilot(question: string, connectionId: string): Promis
   try {
     const raw = await fetchJson<Partial<CopilotAnswer>>(
       '/copilot/v1/ask',
-      post({ question, connectionId, context: { source: 'opslens-workbench', version: '0.1' } }),
+      post({ question, connectionId, context: { source: 'doctorops-workbench', version: '0.1' } }),
       30000,
     );
     if (!raw.summary && !raw.rootCause) throw new Error('bad copilot response');
@@ -193,7 +193,7 @@ export const defaultAiConfig: AiConfig = {
   },
 };
 
-const AI_CONFIG_STORAGE_KEY = 'opslens.aiConfig';
+const AI_CONFIG_STORAGE_KEY = 'doctorops.aiConfig';
 
 function normalizeAiConfig(raw: Partial<AiConfig> & Record<string, unknown>): AiConfig {
   const g = (raw.guardrails ?? {}) as Partial<AiGuardrails>;

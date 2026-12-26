@@ -8,9 +8,9 @@ RUN mvn -q -B clean package -DskipTests
 
 FROM eclipse-temurin:21-jre-alpine
 WORKDIR /app
-RUN addgroup -S opslens && adduser -S opslens -G opslens
-COPY --from=build /app/target/opslens-backend-0.1.0.jar app.jar
-USER opslens
+RUN addgroup -S doctorops && adduser -S doctorops -G doctorops
+COPY --from=build /app/target/doctorops-backend-0.1.0.jar app.jar
+USER doctorops
 EXPOSE 8080
 ENV PORT=8080
 HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3 \

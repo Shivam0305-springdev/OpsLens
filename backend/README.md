@@ -1,4 +1,4 @@
-# OpsLens Backend v0.1
+# DoctorOps Backend v0.1
 
 Java 21 / Spring Boot 3.3 / Maven. In-memory connection store seeded with demo
 connections (project **"Doctor Desk (demo)"**), so the API works out of the box.
@@ -8,7 +8,7 @@ connections (project **"Doctor Desk (demo)"**), so the API works out of the box.
 ```bash
 mvn spring-boot:run          # http://localhost:8080
 # or
-docker build -t opslens-backend . && docker run -p 8080:8080 opslens-backend
+docker build -t doctorops-backend . && docker run -p 8080:8080 doctorops-backend
 ```
 
 Health: `GET /actuator/health`
@@ -67,7 +67,7 @@ AWS_ACCESS_KEY_ID=test AWS_SECRET_ACCESS_KEY=test \
 mvn spring-boot:run
 ```
 
-`OPSLENS_AWS_ENDPOINT_URL` is also honoured and takes precedence over
+`DOCTOROPS_AWS_ENDPOINT_URL` is also honoured and takes precedence over
 `AWS_ENDPOINT_URL`; a connection's `endpointUrl` beats both. When an endpoint
 override is set, clients use `endpointOverride(...)` with static credentials
 (connection username/password, else env keys, else Floci's accepted

@@ -1,4 +1,4 @@
-"""OpsLens copilot v0.1 — FastAPI app.
+"""DoctorOps copilot v0.1 — FastAPI app.
 
 POST /v1/ask    {question, connection_id?, context?,
                  confirm_write_actions?}
@@ -36,7 +36,7 @@ from app.redaction import redact_obj, redact_text
 
 VERSION = "0.1.0"
 
-app = FastAPI(title="OpsLens Copilot", version=VERSION)
+app = FastAPI(title="DoctorOps Copilot", version=VERSION)
 
 
 # --------------------------------------------------------------------------
@@ -112,20 +112,20 @@ def health() -> dict[str, Any]:
     cfg = ai_config.store.get()
     return {
         "status": "ok",
-        "service": "opslens-copilot",
+        "service": "doctorops-copilot",
         "version": VERSION,
         # Configured mode; an unreachable LLM still falls back per-request.
         "mode": "llm" if cfg.uses_llm else "demo",
         "ai_provider": cfg.provider,
         "ai_model": cfg.model,
-        "backend_configured": bool(os.getenv("OPSLENS_BACKEND_URL", "").strip()),
+        "backend_configured": bool((os.getenv("DOCTOROPS_BACKEND_URL") or os.getenv("OPSLENS_BACKEND_URL", "")).strip()),
     }
 
 
 @app.get("/")
 def root() -> dict[str, Any]:
     return {
-        "service": "opslens-copilot",
+        "service": "doctorops-copilot",
         "version": VERSION,
         "endpoints": ["GET /health", "POST /v1/ask", "GET /v1/config", "POST /v1/config"],
     }

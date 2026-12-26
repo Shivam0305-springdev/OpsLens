@@ -1,4 +1,4 @@
-"""Guardrails for the OpsLens copilot AI layer.
+"""Guardrails for the DoctorOps copilot AI layer.
 
 1. Read-only tool allowlist — only the 5 metadata tools may ever run.
 2. Metadata-only context builder — PII/secret redaction and

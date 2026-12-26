@@ -117,7 +117,7 @@ def run() -> int:
     print(summary)
 
     md = [
-        "# OpsLens Copilot — Eval Results",
+        "# DoctorOps Copilot — Eval Results",
         "",
         f"- Run: {datetime.now(timezone.utc).isoformat(timespec='seconds')}",
         "- Provider: rule-based (deterministic; forced by the harness)",

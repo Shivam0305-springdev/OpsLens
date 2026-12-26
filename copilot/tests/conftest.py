@@ -12,7 +12,7 @@ for var in (
     "AI_MODEL",
     "AI_BASE_URL",
     "AI_API_KEY",
-    "OPSLENS_BACKEND_URL",
+    "DOCTOROPS_BACKEND_URL",
 ):
     os.environ.pop(var, None)
 os.environ["AI_PROVIDER"] = "rule-based"
